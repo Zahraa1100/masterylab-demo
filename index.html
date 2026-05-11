@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MasteryLab 2026 | Professional Workshop Training</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- Dark Mode Toggle -->
+    <button class="dark-mode-toggle" id="darkModeToggle">
+        <i class="fas fa-moon"></i>
+        <span>Dark Mode</span>
+    </button>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-badge">🔬 Where Experts Are Made</div>
+            <h1>MasteryLab <span class="highlight">2026</span></h1>
+            <p class="date"><i class="far fa-calendar-alt"></i> October 15–17, 2026 &nbsp;|&nbsp; <i class="fas fa-map-marker-alt"></i> Austin, TX</p>
+            <p class="tagline">Intensive hands-on workshops • Expert instructors • Certification included</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" id="openTicketModal">🎟️ Reserve Your Seat</button>
+                <button class="btn btn-outline" id="viewScheduleBtn">📋 View Schedule</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Attendance Mode Selector -->
+    <section class="attendance-mode">
+        <div class="container">
+            <div class="mode-selector">
+                <h3>📍 Choose Your Attendance Mode</h3>
+                <div class="mode-buttons">
+                    <button class="mode-btn active" data-mode="inperson">
+                        <i class="fas fa-building"></i> In-Person
+                        <span>Austin, TX</span>
+                    </button>
+                    <button class="mode-btn" data-mode="virtual">
+                        <i class="fas fa-laptop"></i> Virtual
+                        <span>Join from anywhere</span>
+                    </button>
+                    <button class="mode-btn" data-mode="hybrid">
+                        <i class="fas fa-globe"></i> Hybrid
+                        <span>Best of both worlds</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Virtual Room -->
+    <div id="virtualRoom" class="virtual-room" style="display: none;">
+        <div class="container">
+            <div class="virtual-container">
+                <div class="virtual-header">
+                    <h3><i class="fas fa-video"></i> Virtual Workshop Room</h3>
+                    <span class="live-badge">● LIVE</span>
+                </div>
+                <div class="video-placeholder">
+                    <div class="video-loading">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Connecting to virtual session...</p>
+                    </div>
+                    <iframe id="zoomIframe" width="100%" height="400" frameborder="0" allowfullscreen style="display: none;"></iframe>
+                </div>
+                <div class="virtual-controls">
+                    <button id="joinVirtualBtn" class="btn-join"><i class="fas fa-video"></i> Join Live Session</button>
+                    <button id="recordingBtn" class="btn-recording"><i class="fas fa-play-circle"></i> Watch Recording</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Countdown Timer -->
+    <section class="countdown-section">
+        <div class="container">
+            <h2>⏰ Event Starts In</h2>
+            <div class="countdown-timer">
+                <div class="countdown-box"><span class="countdown-number" id="days">00</span><span class="countdown-label">Days</span></div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-box"><span class="countdown-number" id="hours">00</span><span class="countdown-label">Hours</span></div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-box"><span class="countdown-number" id="minutes">00</span><span class="countdown-label">Minutes</span></div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-box"><span class="countdown-number" id="seconds">00</span><span class="countdown-label">Seconds</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container stats-grid">
+            <div class="stat-item"><i class="fas fa-users"></i><h3>500+</h3><p>Graduates</p></div>
+            <div class="stat-item"><i class="fas fa-chalkboard-user"></i><h3>25+</h3><p>Expert Instructors</p></div>
+            <div class="stat-item"><i class="fas fa-certificate"></i><h3>100%</h3><p>Certification Rate</p></div>
+            <div class="stat-item"><i class="fas fa-clock"></i><h3>40+</h3><p>Learning Hours</p></div>
+        </div>
+    </section>
+
+    <!-- Leaderboard & Referral -->
+    <section class="leaderboard-section">
+        <div class="container">
+            <div class="leaderboard-referral-grid">
+                <div class="leaderboard-card">
+                    <div class="card-header"><h2>🏆 Engagement Leaderboard</h2></div>
+                    <div class="leaderboard-list" id="leaderboardList"></div>
+                </div>
+                <div class="referral-card">
+                    <h2>🎁 Refer & Earn</h2>
+                    <div class="code-display"><span id="referralCode">LOADING...</span><button id="copyReferralBtn"><i class="fas fa-copy"></i></button></div>
+                    <div class="referral-stats">
+                        <div class="referral-stat"><span class="stat-value" id="referralCount">0</span><span class="stat-label">Referrals</span></div>
+                        <div class="referral-stat"><span class="stat-value" id="discountEarned">$0</span><span class="stat-label">Discount</span></div>
+                    </div>
+                    <button class="btn-referral" id="shareReferralBtn"><i class="fab fa-whatsapp"></i> Share Invite</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section class="schedule" id="schedule">
+        <div class="container">
+            <div class="schedule-header"><h2>📅 Workshop Schedule</h2><button class="btn-download" id="downloadScheduleBtn"><i class="fas fa-download"></i> Download</button></div>
+            <div class="schedule-tabs">
+                <button class="tab-btn active" data-day="day1">Day 1</button>
+                <button class="tab-btn" data-day="day2">Day 2</button>
+                <button class="tab-btn" data-day="day3">Day 3</button>
+                <button class="tab-btn" data-day="favorites">⭐ Favorites</button>
+            </div>
+            <div id="scheduleContent"></div>
+        </div>
+    </section>
+
+    <!-- Workshop Registration -->
+    <section class="workshop-registration-system">
+        <div class="container">
+            <div class="registration-header">
+                <h2>📋 Select Your Workshops</h2>
+                <p>Choose workshops you want to attend</p>
+            </div>
+            <div class="workshops-select-grid" id="workshopsSelectGrid"></div>
+            <div class="registration-cart" id="registrationCart">
+                <div class="cart-header"><h3><i class="fas fa-shopping-cart"></i> Your Selection (<span id="cartCount">0</span>)</h3><button id="clearCartBtn" class="btn-clear">Clear</button></div>
+                <div id="cartItemsList" class="cart-items"><p class="empty-cart">No workshops selected</p></div>
+                <div class="cart-total"><button id="confirmRegistrationBtn" class="btn-confirm" disabled>Confirm Registration</button></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Registered Workshops -->
+    <section class="my-workshops">
+        <div class="container">
+            <h2>📌 My Registered Workshops</h2>
+            <div id="myRegisteredWorkshops" class="registered-workshops-grid"></div>
+        </div>
+    </section>
+
+    <!-- Membership Plans -->
+    <section class="membership-site">
+        <div class="container">
+            <div class="membership-header"><h2>🔒 MasteryLab Membership</h2><p>Get unlimited access</p></div>
+            <div class="membership-plans">
+                <div class="membership-card"><h3>Monthly</h3><div class="price">$29<span>/month</span></div><button class="btn-membership" data-plan="monthly">Start Free Trial</button></div>
+                <div class="membership-card featured"><div class="membership-badge">Best Value</div><h3>Yearly</h3><div class="price">$249<span>/year</span></div><button class="btn-membership" data-plan="yearly">Start Free Trial</button></div>
+                <div class="membership-card"><h3>Lifetime</h3><div class="price">$499<span>/one-time</span></div><button class="btn-membership" data-plan="lifetime">Get Access</button></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Google Maps -->
+    <section class="map-section">
+        <div class="container">
+            <h2>📍 Venue Location</h2>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3445.812345678901!2d-97.7430608!3d30.267153!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8644b599a5a2b2b3%3A0x8b9b4b3b2b1b0b9b!2sAustin%2C%20TX!5e0!3m2!1sen!2sus!4v1641234567890!5m2!1sen!2sus" width="100%" height="350" style="border:0;" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="address"><i class="fas fa-building"></i> Austin Convention Center, Austin, TX</div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>🎥 What Our Alumni Say</h2>
+            <div class="testimonials-grid" id="testimonialsGrid"></div>
+            <button class="btn-testimonial" id="addTestimonialBtn"><i class="fas fa-plus"></i> Share Your Experience</button>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>📧 Get Updates</h2>
+            <form id="newsletterForm">
+                <input type="text" id="newsName" placeholder="Your Name" required>
+                <input type="email" id="newsEmail" placeholder="Email" required>
+                <button type="submit" class="btn btn-primary">Subscribe →</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Live Chat -->
+    <div class="chat-container">
+        <div class="chat-header"><h2>💬 Live Chat</h2><button class="chat-toggle">−</button></div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input-area"><input type="text" id="chatInput" placeholder="Type message..."><button id="sendChatBtn"><i class="fas fa-paper-plane"></i></button></div>
+    </div>
+
+    <!-- Theme Selector -->
+    <div class="theme-selector">
+        <button class="theme-btn" data-theme="default" style="background: #6c63ff"></button>
+        <button class="theme-btn" data-theme="ocean" style="background: #1e3c72"></button>
+        <button class="theme-btn" data-theme="sunset" style="background: #ff6b6b"></button>
+        <button class="theme-btn" data-theme="forest" style="background: #11998e"></button>
+    </div>
+
+    <!-- Admin Access -->
+    <button id="adminAccessBtn">🔧 Admin</button>
+
+    <!-- Modals -->
+    <div id="ticketModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>🎟️ Book Ticket</h2>
+            <form id="ticketForm">
+                <input type="text" id="ticketName" placeholder="Full Name" required>
+                <input type="email" id="ticketEmail" placeholder="Email" required>
+                <input type="number" id="ticketQuantity" min="1" value="1">
+                <div class="total-price">Total: $<span id="totalPrice">299</span></div>
+                <button type="submit" class="btn btn-primary">Confirm</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="registrationConfirmationModal" class="modal">
+        <div class="modal-content">
+            <span class="close-confirm-modal">&times;</span>
+            <div class="confirmation-header"><i class="fas fa-check-circle"></i><h2>Registered!</h2></div>
+            <div id="confirmationDetails" class="confirmation-details"></div>
+            <button id="closeConfirmBtn" class="btn btn-primary">Close</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>📧 hello@masterylab.com | 📞 (512) 555-0123</p>
+            <p>© 2026 MasteryLab. Where Experts Are Made.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
